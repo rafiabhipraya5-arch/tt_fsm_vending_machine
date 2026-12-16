@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+`default_nettype none
 
 module fsm_vending #(
     parameter integer DATA_W = 8
