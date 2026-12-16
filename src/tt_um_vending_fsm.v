@@ -74,6 +74,6 @@ module tt_um_vending_fsm (
     );
 
     // Hindari warning sinyal tak terpakai pada simulasi/sintesis
-    wire _unused = &{ena, state_name, total_harga, uang, qty, 1'b0};
+    wire _unused = &{ena, state_name, total_harga, uang, qty, kode_barang[3:2], 1'b0};
 
 endmodule
