@@ -1,56 +1,57 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Vending Machine FSM"
+  author:       ""      # Isi dengan nama kamu
+  discord:      ""      # Opsional: username Discord kamu
+  description:  "7-state vending machine controller FSM with item selection, quantity, payment validation, change, and motor control"
+  language:     "Verilog"
+  clock_hz:     10000000 # Sesuaikan frekuensi clock target (mis. 10 MHz atau 0 jika tidak dikunci)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_vending_fsm"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
-    - "project.v"
+    - "fsm_vending.v"
+    - "tt_um_vending_fsm.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "any_key"
+  ui[1]: "enter"
+  ui[2]: "back"
+  ui[3]: "cancel"
+  ui[4]: "kode_valid"
+  ui[5]: "kembalian_done"
+  ui[6]: "motor_done"
+  ui[7]: "uang_in_msb"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "state[0]"
+  uo[1]: "state[1]"
+  uo[2]: "state[2]"
+  uo[3]: "start_kembalian"
+  uo[4]: "start_motor"
+  uo[5]: "kode_barang[0]"
+  uo[6]: "kode_barang[1]"
+  uo[7]: "has_kembalian"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "kode_in[0]"
+  uio[1]: "kode_in[1]"
+  uio[2]: "kode_in[2]"
+  uio[3]: "kode_in[3]"
+  uio[4]: "qty_in[0]"
+  uio[5]: "qty_in[1]"
+  uio[6]: "qty_in[2]"
+  uio[7]: "qty_in[3]"
 
 # Do not change!
 yaml_version: 6
