@@ -24,7 +24,8 @@ module tb ();
   wire [7:0] uio_oe;
 
   // Replace tt_um_factory_test with your module name:
-  tt_um_factory_test user_project (
+  tt_um_vending_fsm user_project (
+
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
