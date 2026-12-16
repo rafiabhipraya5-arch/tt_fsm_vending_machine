@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Vending Machine FSM"
-  author:       ""      # Isi dengan nama kamu
+  author:       "M. Rafi Abhipraya"      # Isi dengan nama kamu
   discord:      ""      # Opsional: username Discord kamu
   description:  "7-state vending machine controller FSM with item selection, quantity, payment validation, change, and motor control"
   language:     "Verilog"
